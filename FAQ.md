@@ -14,6 +14,14 @@ No. Updainium does not replace apt, dnf, pacman, winget, or Homebrew. It is mean
 
 Updainium runs on Windows, macOS, and Linux. It tracks releases from GitHub, GitLab, Gitea, Forgejo, and Codeberg, including self-hosted GitLab, Gitea, and Forgejo instances. Other forges can be added with a local plugin. The installer formats offered for an app depend on the assets that its developer publishes.
 
+### Which Linux distributions and desktop environments are supported?
+
+Builds are verified in CI on Ubuntu 22.04 (`.deb`/`.AppImage`) and as a Flatpak on the GNOME 51 runtime. At runtime, Updainium auto-detects Debian-family distributions (Debian, Ubuntu, Mint, Pop!_OS, derivatives, …) for `.deb` assets and RPM-family ones (Fedora, RHEL/Rocky/AlmaLinux, openSUSE, …) for `.rpm` assets; everything else, including Arch-based systems, uses the portable `.AppImage`. No desktop environment is certified yet — integration (file opening, keyring, tray) is environment-agnostic and best-effort per DE. The full matrix is on the [Linux](Linux) page.
+
+### Is PackageKit required?
+
+No. PackageKit is an optional, Linux-only service used only for the Settings → Native packages actions (and for host-side installs from inside the Flatpak sandbox). If it is missing or its backend lacks a role, tracking and downloads still work and packages open in your system installer instead. See [Linux](Linux).
+
 ### Is it free and open source?
 
 Yes. Updainium is licensed under GPL-3.0. It does not require an account, a subscription, or a proprietary backend.

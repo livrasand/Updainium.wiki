@@ -27,6 +27,14 @@ This page lists the limits that the project documents today. It is not a full li
 - **No safety guarantee.** Updainium does not create, own, or independently verify the software it downloads. Downloading from the original source does not guarantee that the software is safe. You are responsible for evaluating what you run. See [LEGAL.md](https://github.com/livrasand/Updainium/blob/master/LEGAL.md).
 - **Trusted code runs without a sandbox.** Themes, `init.js`, and plugins run inside the app's web view with the same access as the application UI. They are not sandboxed. Install only code you have reviewed.
 
+## Linux specifics
+
+- **Flatpak is beta.** The bundle is built and linted in CI on the `org.gnome.Platform//51` runtime, but a clean-system install, the PackageKit authorization flow, autostart through the Background portal, and the tray inside the sandbox have not yet been verified in detail. See [Linux](Linux).
+- **Distribution auto-detection is a short list.** Native `.deb`/`.rpm` preference is recognized only for the Debian- and RPM-family IDs documented on the [Linux](Linux) page. Other distributions (for example Arch-based ones) fall back to the `.AppImage` or a manually set preferred extension. Recognition is not the same as having been tested on that distribution; only the Ubuntu 22.04 build environments run in CI.
+- **No desktop-environment test matrix.** No environment (GNOME, KDE Plasma, Xfce, tiling Wayland compositors, …) is certified yet. Tray, autostart, notifications, and portal behavior are best-effort per environment.
+- **PackageKit is optional.** The Settings → Native packages actions (resolve, installed version, install, update, remove) need the `org.freedesktop.PackageKit` D-Bus service and a backend that advertises the matching role. Without it, tracking and downloading are unaffected, packages open in your system installer, and you use your own package manager. Inside Flatpak, PackageKit is the only host-side install path, and every transaction still asks polkit for authorization first. See [Linux](Linux).
+- **A keyring is required for tokens.** Without a Secret Service provider (GNOME Keyring, KWallet, …), the GitHub token cannot be stored.
+
 ## Platform warnings
 
 - **macOS.** The build is ad-hoc signed but not notarized, so Gatekeeper may warn on first launch. See [Troubleshooting by Platform](Troubleshooting-by-Platform).

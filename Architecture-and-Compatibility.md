@@ -10,11 +10,21 @@ Updainium runs on **Windows**, **macOS**, and **Linux**. Which installer it can 
 | --- | --- | --- |
 | Windows | `.msi`, `.exe`, `.zip` | [Windows](Windows) |
 | macOS | `.dmg`, `.pkg` | [macOS](macOS) |
-| Linux | `.AppImage`, `.deb`, `.rpm` | [Linux](Linux) |
+| Linux | `.AppImage`, `.deb`, `.rpm` for tracked apps; Flatpak bundle (beta) to install Updainium itself | [Linux](Linux) |
 
 Updainium is not intended for OS packages, drivers, or Android APKs, and it is not a replacement for apt, dnf, winget, or Homebrew.
 
 The project does not document a minimum operating system version. Check the release notes for the version you install.
+
+### Linux distributions and desktop environments
+
+"Supported" is tiered — see the [Linux](Linux) page for the full definition:
+
+- **Built and verified in CI:** Ubuntu 22.04 (`.deb`/`.AppImage`, x64 and ARM64 cross-build); Flatpak on the `org.gnome.Platform//51` runtime.
+- **Format auto-detection:** Debian-family IDs (Debian, Ubuntu, Mint, Pop!_OS, elementary, Zorin, Deepin, Kali, MX, antiX, Voyager, Pardus, Trisquel) prefer `.deb`; RPM-family IDs (Fedora, RHEL, CentOS, Rocky, AlmaLinux, SUSE/openSUSE, Mageia, Mandriva, Amazon Linux, Azure Linux, Nobara, Ultramarine) prefer `.rpm`, matched against `ID`/`ID_LIKE` in `/etc/os-release`. Everything else falls back to `.AppImage`.
+- **Desktop environments:** none is certified; there is no per-DE test matrix yet. Integration goes through `xdg-open`/`gio`/`kde-open`, desktop portals, the Secret Service, and a `StatusNotifierWatcher` tray host — environment-specific behavior is best-effort until testing exists.
+
+**PackageKit is optional.** The Linux-only `org.freedesktop.PackageKit` D-Bus service backs only the Settings → Native packages actions and, inside the Flatpak sandbox, host-side identification/installation (where `dpkg`/`rpm`/`pkexec` are unreachable). Each action requires the local backend to advertise the role; without PackageKit, downloads open in the system installer and nothing else changes.
 
 ## Architectures
 

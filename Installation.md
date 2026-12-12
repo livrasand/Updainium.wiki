@@ -1,27 +1,50 @@
 # Installation
 
-Updainium is distributed as installers on its [releases page](https://github.com/livrasand/Updainium/releases). Download the latest release for your platform and run it like any other installer. Per-platform notes are on the [Windows](Windows), [macOS](macOS), and [Linux](Linux) pages.
+Updainium is distributed as installers on its [releases page](https://github.com/livrasand/Updainium/releases). Download the latest release for your platform, verify it (see [Verify your download](#verify-your-download) below), and run it like any other installer. Per-platform notes are on the [Windows](Windows), [macOS](macOS), and [Linux](Linux) pages.
 
 ## Windows
 
-- `Updainium-x.x.x_x64-setup.exe`: setup installer (x64).
-- `Updainium-x.x.x_x64_en-US.msi`: MSI installer (x64).
+- `Updainium_x.x.x_x64-setup.exe`: setup installer (x64).
+- `Updainium_x.x.x_x64_en-US.msi`: MSI installer (x64).
+- `Updainium_x.x.x_x64_portable.zip`: portable build (x64).
+- `Updainium_x.x.x_arm64_en-US.msi`: MSI installer (ARM64).
+- `Updainium_x.x.x_arm64_portable.zip`: portable build (ARM64).
 
-See [Windows](Windows) for installation notes.
+The Windows installers are not Authenticode-signed, so SmartScreen may warn about a new or low-reputation publisher on first run. See [Windows](Windows) for installation notes.
 
 ## macOS
 
 - `Updainium_x.x.x_aarch64.dmg`: disk image for Apple Silicon.
+- `Updainium_x.x.x_x64.dmg`: disk image for Intel Macs.
+- `Updainium_x.x.x_universal.dmg`: universal binary for both architectures.
 
-The macOS build is not notarized, so Gatekeeper may block it on first launch. See [macOS](macOS) for how to open it.
+The macOS build is not notarized, so Gatekeeper may block it on first launch. Open **System Settings → Privacy & Security** and choose **Open Anyway**. See [macOS](macOS) for details.
 
 ## Linux
 
-- `Updainium_x.x.x_amd64.AppImage`: portable AppImage.
-- `Updainium_x.x.x_amd64.deb`: package for Debian-based systems.
-- `Updainium-x.x.x-1.x86_64.rpm`: package for RPM-based systems.
+Pick the build that matches your distribution family and architecture:
 
-See [Linux](Linux) for installation notes.
+- `Updainium_x.x.x_amd64.AppImage`: portable AppImage (x64). Runs on almost any distribution; desktop integration (menu entry, file associations) is up to you.
+- `Updainium_x.x.x_amd64.deb`: package for the Debian family (Debian, Ubuntu, Mint, Pop!_OS, and derivatives) on x64.
+- `Updainium_x.x.x_arm64.deb`: Debian-family package for ARM64.
+- `Updainium-x.x.x-1.x86_64.rpm`: package for the RPM family (Fedora, RHEL/Rocky/AlmaLinux, openSUSE/SUSE, and derivatives) on x64.
+- `Updainium-x.x.x-1.aarch64.rpm`: RPM-family package for ARM64.
+
+Which distributions Updainium detects automatically, which ones are built and verified in CI, and which desktop-environment features to expect are defined on the [Linux](Linux) page.
+
+### Flatpak (beta)
+
+- `Updainium_x.x.x_x86_64.flatpak` and `Updainium_x.x.x_aarch64.flatpak`: Flatpak bundles, built on the `org.gnome.Platform//51` runtime.
+
+The Flatpak build is in **beta** and has not yet been verified in detail on real systems (clean-system install, the PackageKit authorization flow, autostart, and the tray inside the sandbox). Install it from a downloaded bundle with:
+
+```sh
+flatpak install --user Updainium_x.x.x_x86_64.flatpak
+```
+
+This requires Flatpak installed with the Flathub remote enabled (`flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo`), from which the GNOME runtime is fetched.
+
+See [Linux](Linux) for installation notes, including the optional role of PackageKit.
 
 ## Verify your download
 
