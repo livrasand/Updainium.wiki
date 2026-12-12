@@ -30,7 +30,19 @@ Pick the build that matches your distribution family and architecture:
 - `Updainium-x.x.x-1.x86_64.rpm`: package for the RPM family (Fedora, RHEL/Rocky/AlmaLinux, openSUSE/SUSE, and derivatives) on x64.
 - `Updainium-x.x.x-1.aarch64.rpm`: RPM-family package for ARM64.
 
-Which distributions Updainium detects automatically, which ones are built and verified in CI, and which desktop-environment features to expect are defined on the [Linux](Linux) page.
+Which distributions Updainium detects automatically, which ones are built and verified in CI, and which desktop-environment features to expect:
+
+| Level | What it covers |
+| :--- | :--- |
+| **Built and verified in CI** | Ubuntu 22.04 (`.deb` / `.AppImage` builds, x64 plus ARM64 cross-build) and the Flatpak bundle on the `org.gnome.Platform//51` runtime. |
+| **Package format auto-detection** | By `ID`/`ID_LIKE` in `/etc/os-release` (`/run/host/os-release` inside Flatpak): **Debian family** (Debian, Ubuntu, Mint, Pop!_OS, elementary, Zorin, Deepin, Kali, MX, antiX, Voyager, Pardus, Trisquel) → `.deb`; **RPM family** (Fedora, RHEL, CentOS, Rocky, AlmaLinux, SUSE/openSUSE, Mageia, Mandriva, Amazon Linux, Azure Linux, Nobara, Ultramarine) → `.rpm`. |
+| **Everything else** | Arch-based and other distributions fall back to the portable `.AppImage` (or a preferred extension you set per app). |
+
+There is **no per-desktop-environment test matrix yet**: no DE (GNOME, KDE Plasma, Xfce, …) is specifically certified. Updainium is DE-agnostic by design — it opens files through `xdg-open`/`gio`/`kde-open` or the desktop portals, stores the GitHub token in the system **Secret Service** (e.g. GNOME Keyring or KWallet), and needs a `StatusNotifierWatcher` host for the tray icon. The Flatpak manifest requests both Wayland and X11-fallback sockets, but DE-specific behavior (tray, autostart, notifications) is still being tested per environment — please report what you observe.
+
+**PackageKit is optional.** It is a Linux-only D-Bus service (`org.freedesktop.PackageKit`) that Updainium uses only for native package operations: the **Settings → Native packages** actions (resolve, installed version, install `.deb`/`.rpm` files, remove, update) and, inside the Flatpak sandbox — where `dpkg`/`rpm`/`pkexec` are unreachable — for host-side identification and installation. App tracking, downloading, and checksum verification work fully without it. If PackageKit is missing, or the system backend (APT, DNF, …) does not advertise a given role, that action is reported as unavailable or "not supported by this backend" and you simply use your system package manager or installer instead — Updainium then opens the downloaded package with the system installer as usual. Every PackageKit transaction is interactive: the host's polkit agent asks for authorization first, so nothing is ever installed silently.
+
+Full definitions are on the [Linux](Linux) page.
 
 ### Flatpak (beta)
 
@@ -53,6 +65,10 @@ Each release includes a `SHA256SUMS` file. Download it from the same release and
 ## First run
 
 When Updainium opens, it checks your tracked apps for new releases. You can also press **Check for updates** at any time. Two options are off by default: start on login and keep running in the background (tray mode).
+
+## Updating Updainium itself
+
+Self-updates are manual: download the new installer from the [releases page](https://github.com/livrasand/Updainium/releases), verify it against `SHA256SUMS`, **close Updainium first**, and then run the installer so its files can be replaced. For Flatpak installs, update the bundle with `flatpak update` (or reinstall the new `.flatpak` bundle) instead.
 
 ## Building from source
 
